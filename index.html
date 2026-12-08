@@ -1,0 +1,554 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#352936">
+<meta name="description" content="RAÍZA conecta necesidades de bienestar con recursos y opciones de apoyo.">
+<title>RAÍZA | Bienestar inteligente</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css">
+
+<style>
+.hero-art {
+ position:relative; min-height:510px; display:flex;
+ align-items:center; justify-content:center; isolation:isolate; overflow:hidden;
+}
+.holo-scene {
+ position:relative; width:min(100%,570px); height:480px;
+ display:flex; align-items:center; justify-content:center; perspective:900px;
+}
+.holo-glow {
+ position:absolute; width:310px; height:310px; border-radius:50%;
+ background:radial-gradient(circle,rgba(197,141,183,.25),rgba(118,87,111,.10) 45%,transparent 72%);
+ filter:blur(15px); animation:glowPulse 4s ease-in-out infinite;
+}
+.holo-platform {
+ position:absolute; width:330px; height:95px; bottom:35px;
+ border:1px solid rgba(197,141,183,.45); border-radius:50%;
+ transform:rotateX(70deg);
+ box-shadow:0 0 18px rgba(197,141,183,.25),inset 0 0 20px rgba(197,141,183,.12);
+ animation:platformPulse 4s ease-in-out infinite;
+}
+.holo-platform::before,.holo-platform::after {
+ content:""; position:absolute; inset:12px;
+ border:1px solid rgba(197,141,183,.35); border-radius:50%;
+}
+.holo-platform::after {inset:25px;border-color:rgba(190,178,220,.5)}
+.platform-light {
+ position:absolute; width:220px; height:2px; bottom:79px;
+ background:linear-gradient(90deg,transparent,#C58DB7,#B8B8F5,transparent);
+ filter:blur(2px); animation:lightSweep 3s ease-in-out infinite;
+}
+.holo-core {
+ position:absolute; z-index:3; width:205px; height:205px; top:95px;
+ display:flex; align-items:center; justify-content:center; border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.18),transparent 28%),radial-gradient(circle at center,rgba(118,87,111,.42),rgba(53,41,54,.94) 68%);
+ border:1px solid rgba(224,190,226,.7);
+ box-shadow:0 0 25px rgba(197,141,183,.42),0 0 70px rgba(151,119,190,.24),inset 0 0 35px rgba(206,170,220,.17);
+ animation:coreFloat 5s ease-in-out infinite;
+}
+.holo-core::before {
+ content:""; position:absolute; inset:10px; border-radius:50%;
+ border:1px solid rgba(226,194,236,.35);
+ animation:coreRotate 18s linear infinite;
+}
+.holo-core::after {
+ content:""; position:absolute; inset:-8px; border-radius:50%;
+ border:1px dashed rgba(194,174,232,.42);
+ animation:coreRotate 25s linear infinite reverse;
+}
+.core-content {position:relative;z-index:2;text-align:center}
+.core-symbol {
+ display:block;font-family:"Manrope",sans-serif;font-size:55px;
+ font-weight:800;line-height:1;color:#F2D9ED;
+ text-shadow:0 0 20px rgba(224,173,221,.8);
+}
+.core-name {
+ display:block;margin-top:9px;color:#F5EAF3;
+ font-family:"Manrope",sans-serif;font-size:19px;font-weight:700;letter-spacing:5px;
+}
+.core-caption {display:block;margin-top:7px;color:#CDB6CE;font-size:8px;letter-spacing:3px}
+.holo-orbit {
+ position:absolute;z-index:2;top:165px;left:50%;width:390px;height:135px;
+ margin-left:-195px;border:1px solid rgba(197,141,183,.55);
+ border-radius:50%;transform:rotate(-18deg);
+ box-shadow:0 0 12px rgba(197,141,183,.13);
+}
+.orbit-two {
+ width:430px;height:165px;margin-left:-215px;top:150px;
+ transform:rotate(25deg);border-color:rgba(165,160,220,.5);
+ animation:orbitTilt 9s ease-in-out infinite;
+}
+.orbit-three {
+ width:310px;height:230px;margin-left:-155px;top:110px;
+ transform:rotate(65deg);border-style:dashed;
+ border-color:rgba(197,141,183,.3);animation:orbitSpin 22s linear infinite;
+}
+.orbit-dot {
+ position:absolute;width:9px;height:9px;border-radius:50%;
+ background:#E8C5E8;box-shadow:0 0 12px #DCA9DC,0 0 22px #B89BDD;
+}
+.dot-one{top:8px;left:19%}
+.dot-two{bottom:15px;right:12%}
+.dot-three{top:50%;right:-4px}
+.holo-network {
+ position:absolute;z-index:1;width:100%;height:100%;inset:0;overflow:visible;
+}
+.network-line {
+ stroke:rgba(194,157,210,.55);stroke-width:1.2;
+ stroke-dasharray:5 8;animation:dashFlow 9s linear infinite;
+}
+.network-node {
+ fill:#E5BDE5;filter:drop-shadow(0 0 5px #DCA9DC);
+ animation:nodeBlink 2.5s ease-in-out infinite alternate;
+}
+.holo-panel {
+ position:absolute;z-index:5;min-width:145px;padding:15px 17px;
+ border:1px solid rgba(212,177,214,.45);border-radius:13px;
+ background:linear-gradient(135deg,rgba(91,65,91,.72),rgba(53,41,54,.48));
+ box-shadow:0 8px 30px rgba(35,23,38,.17),inset 0 0 20px rgba(220,185,230,.07);
+ backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+ animation:panelFloat 5s ease-in-out infinite;
+}
+.holo-panel h3 {
+ margin:7px 0 4px;color:#F4E5F1;
+ font-family:"Manrope",sans-serif;font-size:13px;font-weight:700;
+}
+.holo-panel p {margin:0;color:#D2C0D2;font-size:10px;line-height:1.5}
+.panel-icon {
+ display:inline-flex;width:27px;height:27px;align-items:center;justify-content:center;
+ border:1px solid rgba(220,181,222,.6);border-radius:8px;
+ color:#F0CDEE;font-size:15px;
+}
+.panel-left{top:100px;left:0;animation-delay:-1.5s}
+.panel-right{top:125px;right:0;animation-delay:-3s}
+.panel-bottom{bottom:65px;left:50%;transform:translateX(-50%);animation-delay:-2s}
+.holo-particle {
+ position:absolute;z-index:4;width:5px;height:5px;border-radius:50%;
+ background:#D8B4E6;box-shadow:0 0 12px 3px rgba(190,155,225,.55);
+ animation:particleFloat 4s ease-in-out infinite;
+}
+.particle-a{top:70px;left:35%}
+.particle-b{top:290px;right:12%;animation-delay:-1s}
+.particle-c{bottom:125px;left:18%;animation-delay:-2s}
+.particle-d{top:45%;right:25%;animation-delay:-3s}
+.holo-caption {
+ position:absolute;bottom:5px;left:0;right:0;text-align:center;
+ color:#9B879A;font-size:9px;letter-spacing:3px;
+}
+
+@keyframes coreFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+@keyframes coreRotate{to{transform:rotate(360deg)}}
+@keyframes orbitTilt{0%,100%{transform:rotate(25deg) scale(1)}50%{transform:rotate(35deg) scale(1.04)}}
+@keyframes orbitSpin{to{transform:rotate(425deg)}}
+@keyframes panelFloat{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@keyframes glowPulse{0%,100%{opacity:.65;transform:scale(.95)}50%{opacity:1;transform:scale(1.1)}}
+@keyframes platformPulse{0%,100%{opacity:.6}50%{opacity:1}}
+@keyframes lightSweep{0%,100%{opacity:.4;transform:scaleX(.65)}50%{opacity:1;transform:scaleX(1.2)}}
+@keyframes dashFlow{to{stroke-dashoffset:-100}}
+@keyframes nodeBlink{from{opacity:.4}to{opacity:1}}
+@keyframes particleFloat{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-18px);opacity:1}}
+
+@media(max-width:900px){
+ .hero-art{min-height:470px}
+ .holo-scene{transform:scale(.9)}
+}
+@media(max-width:600px){
+ .hero-art{min-height:390px;margin-top:15px}
+ .holo-scene{
+  transform:scale(.69);transform-origin:center center;
+  width:570px;max-width:none;flex-shrink:0;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .holo-scene *,.holo-scene *::before,.holo-scene *::after{animation:none!important}
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+ <div class="container nav-container">
+  <a href="#inicio" class="brand">
+   <span class="brand-mark">r.</span>
+   <span>RAÍZA</span>
+  </a>
+
+  <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
+   <span></span><span></span>
+  </button>
+
+  <nav class="navigation" id="navigation">
+   <a href="#inicio" class="nav-link active">Inicio</a>
+   <a href="#explorar" class="nav-link">Explorar</a>
+   <a href="#acceso" class="nav-link">Acceso</a>
+   <a href="perfil.html" class="nav-link">Mi perfil</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+
+<!-- INICIO -->
+<section class="hero" id="inicio">
+ <div class="container hero-container">
+
+  <div class="hero-content">
+   <span class="eyebrow">
+    <span class="eyebrow-dot"></span>
+    BIENESTAR INTELIGENTE
+   </span>
+
+   <h1>
+    Detrás de cada necesidad hay una
+    <span>oportunidad de ayudar.</span>
+   </h1>
+
+   <p class="hero-description">
+    Un espacio para identificar lo que necesitas y acercarte
+    a opciones que pueden ayudarte.
+   </p>
+
+   <div class="hero-actions">
+    <a href="#explorar" class="primary-button">
+     Comenzar <span>↗</span>
+    </a>
+    <a href="#como-funciona" class="secondary-button">
+     Conoce cómo funciona
+    </a>
+   </div>
+
+   <div class="hero-note">
+    <span class="note-line"></span>
+    Un primer paso puede abrir nuevas posibilidades.
+   </div>
+  </div>
+
+  <!-- INTELIGENCIA HOLOGRÁFICA -->
+  <div class="hero-visual hero-art">
+   <div class="holo-scene">
+
+    <div class="holo-glow"></div>
+
+    <svg class="holo-network" viewBox="0 0 570 480" fill="none" aria-hidden="true">
+     <path class="network-line" d="M60 125 C150 125 165 220 285 220 S420 125 510 125"/>
+     <path class="network-line" d="M60 330 C150 330 165 250 285 250 S420 330 510 330"/>
+     <path class="network-line" d="M285 35 C285 100 285 140 285 190"/>
+     <path class="network-line" d="M285 290 C285 345 285 380 285 425"/>
+     <path class="network-line" d="M85 125 C85 220 85 250 85 330"/>
+     <path class="network-line" d="M485 125 C485 220 485 250 485 330"/>
+
+     <circle class="network-node" cx="60" cy="125" r="4"/>
+     <circle class="network-node" cx="510" cy="125" r="4"/>
+     <circle class="network-node" cx="60" cy="330" r="4"/>
+     <circle class="network-node" cx="510" cy="330" r="4"/>
+     <circle class="network-node" cx="285" cy="35" r="4"/>
+     <circle class="network-node" cx="285" cy="425" r="4"/>
+    </svg>
+
+    <div class="holo-orbit">
+     <span class="orbit-dot dot-one"></span>
+     <span class="orbit-dot dot-two"></span>
+    </div>
+
+    <div class="holo-orbit orbit-two">
+     <span class="orbit-dot dot-three"></span>
+    </div>
+
+    <div class="holo-orbit orbit-three"></div>
+
+    <div class="holo-core">
+     <div class="core-content">
+      <span class="core-symbol">r.</span>
+      <span class="core-name">RAÍZA</span>
+      <span class="core-caption">BIENESTAR INTELIGENTE</span>
+     </div>
+    </div>
+
+    <div class="holo-panel panel-left">
+     <span class="panel-icon">⌘</span>
+     <h3>Necesidades</h3>
+     <p>Personas y comunidades</p>
+    </div>
+
+    <div class="holo-panel panel-right">
+     <span class="panel-icon">◇</span>
+     <h3>Recursos</h3>
+     <p>Opciones de apoyo</p>
+    </div>
+
+    <div class="holo-panel panel-bottom">
+     <span class="panel-icon">⌘</span>
+     <h3>Conexiones</h3>
+     <p>Soluciones y oportunidades</p>
+    </div>
+
+    <span class="holo-particle particle-a"></span>
+    <span class="holo-particle particle-b"></span>
+    <span class="holo-particle particle-c"></span>
+    <span class="holo-particle particle-d"></span>
+
+    <div class="holo-platform"></div>
+    <div class="platform-light"></div>
+
+    <div class="holo-caption">
+     UNA NECESIDAD · UNA CONEXIÓN · UNA POSIBILIDAD
+    </div>
+
+   </div>
+  </div>
+
+ </div>
+</section>
+
+<!-- EXPLORAR -->
+<section class="explore-section" id="explorar">
+ <div class="container">
+
+  <div class="section-heading">
+   <span class="section-label">COMENCEMOS POR TI</span>
+
+   <h2>
+    ¿Qué te gustaría
+    <span>atender hoy?</span>
+   </h2>
+
+   <p>
+    No necesitas tenerlo todo claro. Elige lo que más se acerque
+    a lo que estás buscando.
+   </p>
+  </div>
+
+  <div class="explore-grid">
+
+   <button type="button" class="explore-card" data-option="Bienestar emocional">
+    <span class="card-number">01</span>
+    <span class="card-icon">♡</span>
+    <span class="card-title">Bienestar emocional</span>
+    <span class="card-description">
+     Cuando necesitas expresar lo que sientes o encontrar orientación.
+    </span>
+    <span class="card-arrow">↗</span>
+   </button>
+
+   <button type="button" class="explore-card" data-option="Orientación y apoyo">
+    <span class="card-number">02</span>
+    <span class="card-icon">⌁</span>
+    <span class="card-title">Orientación y apoyo</span>
+    <span class="card-description">
+     Cuando buscas información, acompañamiento o alguien que te oriente.
+    </span>
+    <span class="card-arrow">↗</span>
+   </button>
+
+   <button type="button" class="explore-card" data-option="Prevención y hábitos">
+    <span class="card-number">03</span>
+    <span class="card-icon">◌</span>
+    <span class="card-title">Prevención y hábitos</span>
+    <span class="card-description">
+     Para fortalecer tus hábitos y cuidar distintos aspectos de tu bienestar.
+    </span>
+    <span class="card-arrow">↗</span>
+   </button>
+
+   <button type="button" class="explore-card" data-option="No sé por dónde empezar">
+    <span class="card-number">04</span>
+    <span class="card-icon">＋</span>
+    <span class="card-title">No sé por dónde empezar</span>
+    <span class="card-description">
+     Puedes comenzar contándonos qué necesitas, sin tener que definirlo.
+    </span>
+    <span class="card-arrow">↗</span>
+   </button>
+
+  </div>
+ </div>
+</section>
+
+<!-- CÓMO FUNCIONA -->
+<section class="how-section" id="como-funciona">
+ <div class="container">
+
+  <div class="section-heading left-heading">
+   <span class="section-label">UNA RUTA MÁS CLARA</span>
+
+   <h2>
+    Del primer paso a una
+    <span>posibilidad real.</span>
+   </h2>
+
+   <p>
+    RAÍZA busca que encontrar apoyo sea más sencillo y accesible.
+   </p>
+  </div>
+
+  <div class="steps-grid">
+
+   <article class="step-card">
+    <span class="step-number">01</span>
+    <div class="step-line"></div>
+    <h3>Identificamos</h3>
+    <p>
+     Reconocemos lo que estás buscando a partir de tus necesidades
+     y del contexto que decidas compartir.
+    </p>
+   </article>
+
+   <article class="step-card">
+    <span class="step-number">02</span>
+    <div class="step-line"></div>
+    <h3>Conectamos</h3>
+    <p>
+     Acercamos opciones de apoyo considerando su disponibilidad,
+     ubicación y accesibilidad.
+    </p>
+   </article>
+
+   <article class="step-card">
+    <span class="step-number">03</span>
+    <div class="step-line"></div>
+    <h3>Acompañamos</h3>
+    <p>
+     Facilitamos el seguimiento para conocer si la opción encontrada
+     fue útil y qué más podría necesitarse.
+    </p>
+   </article>
+
+  </div>
+ </div>
+</section>
+
+<!-- ACCESO -->
+<section class="access-section" id="acceso">
+ <div class="container">
+
+  <div class="access-heading">
+   <span class="section-label">CERCA DE TI</span>
+
+   <h2>
+    El bienestar también debe
+    <span>ser accesible.</span>
+   </h2>
+
+   <p>
+    Diferentes formas de acceder a RAÍZA, desde donde estés
+    y con los medios que tengas disponibles.
+   </p>
+  </div>
+
+  <div class="access-grid">
+
+   <article class="access-card">
+    <span class="access-icon">⌘</span>
+    <h3>Plataforma web</h3>
+    <p>Explora alternativas desde cualquier navegador.</p>
+   </article>
+
+   <article class="access-card">
+    <span class="access-icon">▣</span>
+    <h3>Aplicación</h3>
+    <p>Accede desde tu teléfono y consulta opciones de apoyo.</p>
+   </article>
+
+   <article class="access-card">
+    <span class="access-icon">⌂</span>
+    <h3>Estaciones</h3>
+    <p>Puntos de acceso gratuitos ubicados en espacios públicos.</p>
+   </article>
+
+   <article class="access-card">
+    <span class="access-icon">☏</span>
+    <h3>Línea de atención</h3>
+    <p>Una alternativa para quienes prefieren comunicarse por teléfono.</p>
+   </article>
+
+  </div>
+ </div>
+</section>
+
+<!-- CIERRE -->
+<section class="closing-section">
+ <div class="container closing-container">
+
+  <span class="closing-mark">r.</span>
+
+  <div>
+   <span class="section-label">RAÍZA · BIENESTAR INTELIGENTE</span>
+
+   <h2>
+    Cada conexión puede
+    <span>hacer la diferencia.</span>
+   </h2>
+  </div>
+
+  <a href="#explorar" class="closing-button">
+   Explorar opciones
+   <span>↗</span>
+  </a>
+
+ </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+ <div class="container footer-container">
+
+  <a href="#inicio" class="brand footer-brand">
+   <span class="brand-mark">r.</span>
+   <span>RAÍZA</span>
+  </a>
+
+  <p>Conectando necesidades con posibilidades de apoyo.</p>
+
+  <span class="footer-copy">© 2026 RAÍZA</span>
+
+ </div>
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+// MENÚ DE NAVEGACIÓN
+const menuToggle = document.getElementById("menuToggle");
+const navigation = document.getElementById("navigation");
+
+menuToggle.addEventListener("click", () => {
+ const isOpen = navigation.classList.toggle("show");
+
+ menuToggle.classList.toggle("open", isOpen);
+ menuToggle.setAttribute("aria-expanded", isOpen);
+});
+
+document.querySelectorAll(".nav-link").forEach(link => {
+ link.addEventListener("click", () => {
+  navigation.classList.remove("show");
+  menuToggle.classList.remove("open");
+  menuToggle.setAttribute("aria-expanded", "false");
+ });
+});
+
+// NAVEGACIÓN DESDE CADA CATEGORÍA
+const cards = document.querySelectorAll(".explore-card");
+
+cards.forEach(card => {
+ card.addEventListener("click", () => {
+  const selectedOption = card.dataset.option;
+
+  const destination =
+   "explorar.html?categoria=" + encodeURIComponent(selectedOption);
+
+  window.location.href = destination;
+ });
+});
+</script>
+
+</body>
+</html>
